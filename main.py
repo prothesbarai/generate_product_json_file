@@ -1,6 +1,7 @@
 import json
 import random
 from datetime import datetime, timedelta
+import uuid
 
 # Base Url
 photo_urls = ["https://images.unsplash.com/photo-123", "https://images.unsplash.com/photo-456",
@@ -20,7 +21,7 @@ attributes_list = ["color,size", "size,material", "color,material", "weight,colo
 products = []
 start_date = datetime(2026, 4, 8, 12, 0, 0)
 # Here Change Then Create Number of Items Product
-numberOfItemsProduct = 10
+numberOfItemsProduct = 5
 
 for i in range(1, numberOfItemsProduct + 1):
     store_id = random.randint(101, 500)
@@ -98,7 +99,7 @@ for i in range(1, numberOfItemsProduct + 1):
         "discount": discount,
         "discount_type": discount_type,
         "discounted_price": discounted_price,
-        "sku": f"SKU{10000 + i}",
+        "sku": f"SKU-{uuid.uuid4().hex[:8].upper()}",
         "unit": random.choice(units),
         "weight": round(random.uniform(0.1, 10), 2),
         "variant_product": variant_product,
